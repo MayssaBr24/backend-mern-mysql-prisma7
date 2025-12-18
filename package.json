@@ -1,0 +1,28 @@
+{
+  "name": "backendmysql",
+  "version": "1.0.0",
+  "description": "API e-commerce avec Node.js 24, Express 5 et Prisma 7",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "prisma:generate": "prisma generate",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio",
+    "prisma:push": "prisma db push",
+    "prisma:validate": "prisma validate"
+  },
+  "keywords": ["node", "express", "prisma", "mysql", "api"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^7.2.0",
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "prisma": "^7.2.0"
+  }
+}

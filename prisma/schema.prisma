@@ -1,0 +1,62 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+model Categories {
+  id             Int           @id @default(autoincrement()) @db.UnsignedInt
+  nomcategorie   String        @db.VarChar(255)
+  imagecategorie String        @db.VarChar(255)
+  sousCategories Scategories[]
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @default(now()) @map("updated_at")
+
+  @@map("categories")
+}
+
+model Scategories {
+  id              Int        @id @default(autoincrement()) @db.UnsignedInt
+  nomscategorie   String     @db.VarChar(255)
+  imagescategorie String     @db.VarChar(255)
+  categorieID     Int        @db.UnsignedInt
+  categorie       Categories @relation(fields: [categorieID], references: [id])
+  articles        Articles[]
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @default(now()) @map("updated_at")
+
+  @@map("scategories")
+}
+
+model Articles {
+  id            Int         @id @default(autoincrement()) @db.UnsignedInt
+  designation   String      @db.VarChar(255)
+  reference     String      @db.VarChar(255)
+  marque        String      @db.VarChar(255)
+  qtestock      Int
+  prix          Float
+  imageart      String      @db.VarChar(255)
+  scategorieID  Int         @db.UnsignedInt
+  sousCategorie Scategories @relation(fields: [scategorieID], references: [id])
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @default(now()) @map("updated_at")
+
+  @@map("articles")
+}
+
+model Users {
+  id        Int      @id @default(autoincrement()) @db.UnsignedInt
+  username  String   @unique @db.VarChar(255)
+  email     String   @unique @db.VarChar(255)
+  password  String   @db.VarChar(255)
+  role      String   @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @default(now()) @map("updated_at")
+
+  @@map("users")
+}
